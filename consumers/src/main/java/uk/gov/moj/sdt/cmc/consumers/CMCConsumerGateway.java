@@ -128,7 +128,11 @@ public class CMCConsumerGateway implements IConsumerGateway {
                 individualRequest.setRequestStatus(response.getProcessingStatus().name());
             } else if (RequestType.CLAIM.getType().equals(requestType)) {
                 ClaimRequest request = xmlToObject.convertXmlToObject(requestPayload, ClaimRequest.class);
-                ClaimResponse response = claimRequestService.claimRequest(idamId, sdtRequestReference, request);
+                ClaimResponse response = claimRequestService.claimRequest(sdtSystemUserAuthToken,
+                                                                         serviceAuthToken,
+                                                                         idamId,
+                                                                         sdtRequestReference,
+                                                                         request);
                 individualRequest.setTargetApplicationResponse(xmlToObject.convertObjectToXml(response).getBytes(StandardCharsets.UTF_8));
             } else if (RequestType.WARRANT.getType().equals(requestType)) {
                 WarrantRequest request = xmlToObject.convertXmlToObject(requestPayload, WarrantRequest.class);

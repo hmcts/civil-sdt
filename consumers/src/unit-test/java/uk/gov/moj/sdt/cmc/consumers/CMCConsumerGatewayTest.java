@@ -226,7 +226,7 @@ class CMCConsumerGatewayTest {
         response.setClaimNumber("MCOL-0000001");
 
         when(xmlToObject.convertObjectToXml(any())).thenReturn("");
-        when(claimRequestService.claimRequest(any(), any(), any())).thenReturn(response);
+        when(claimRequestService.claimRequest(any(), any(), any(), any(), any())).thenReturn(response);
 
         IIndividualRequest individualRequest = mock(IIndividualRequest.class);
         setupMockBehaviour(CLAIM, individualRequest);
@@ -235,7 +235,7 @@ class CMCConsumerGatewayTest {
 
         cmcConsumerGateway.individualRequest(individualRequest, CONNECTION_TIME_OUT, RECEIVE_TIME_OUT);
 
-        verify(claimRequestService).claimRequest(any(), any(), any(ClaimRequest.class));
+        verify(claimRequestService).claimRequest(any(), any(), any(), any(), any(ClaimRequest.class));
         verify(xmlToObject).convertXmlToObject(anyString(), any());
         verify(xmlToObject).convertObjectToXml(any(ClaimResponse.class));
         verify(individualRequest, times(2)).getRequestPayload();

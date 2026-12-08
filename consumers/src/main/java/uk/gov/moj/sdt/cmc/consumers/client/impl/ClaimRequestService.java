@@ -18,9 +18,11 @@ public class ClaimRequestService implements IClaimRequestService {
     }
 
     @Override
-    public ClaimResponse claimRequest(String idamId,
+    public ClaimResponse claimRequest(String authorization,
+                                      String serviceAuthorization,
+                                      String idamId,
                                       String sdtRequestRef,
                                       ClaimRequest claimRequest) {
-        return cmcApi.createSDTClaim(idamId, sdtRequestRef, claimRequest);
+        return cmcApi.createSDTClaim(authorization, serviceAuthorization, idamId, sdtRequestRef, claimRequest);
     }
 }

@@ -9,6 +9,8 @@ java:
     SDT_DB_PASSWORD: "{{ .Values.postgresql.auth.password}}"
     SDT_DB_PORT: 5432
     CIVIL_SDT_QUEUE: civil-sdt-in-out
+    # OCCC-842 point G1 create claim at civil-service PR preview (set in Jenkinsfile_CNP)
+    CIVIL_API_URL: ${CIVIL_API_URL}
   postgresql:
     enabled: true
   keyVaults:

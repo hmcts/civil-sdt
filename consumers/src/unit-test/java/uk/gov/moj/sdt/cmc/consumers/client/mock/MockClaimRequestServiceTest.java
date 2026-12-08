@@ -20,7 +20,9 @@ class MockClaimRequestServiceTest {
     void shouldReturnMockClaimRequestResponse() {
         ClaimRequest claimRequest = new ClaimRequest();
 
-        ClaimResponse claimResponse = mockClaimRequestService.claimRequest("testIdamId",
+        ClaimResponse claimResponse = mockClaimRequestService.claimRequest("Bearer token",
+                                                                           "s2s-token",
+                                                                           "testIdamId",
                                                                            "MCOL-20230713091446-000000001-0000001",
                                                                            claimRequest);
 
