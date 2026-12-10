@@ -6,6 +6,10 @@ def type = "java"
 def product = "civil"
 def component = "sdt"
 
+// OCCC-842 civil-service PR number that hosts /createSDTClaim.
+// Override at build time with env CIVIL_SERVICE_PR, or edit the default below after the civil-service PR exists.
+def civilServicePr = env.CIVIL_SERVICE_PR ?: '8795'
+
 // Prevent Docker hub rate limit errors by ensuring that testcontainers uses images from hmctsprod ACR
 env.TESTCONTAINERS_HUB_IMAGE_NAME_PREFIX = "hmctsprod.azurecr.io/imported/"
 
@@ -13,4 +17,9 @@ withPipeline(type, product, component) {
   enableAksStagingDeployment()
   disableLegacyDeployment()
   nonServiceApp()
+
+  before('akschartsinstall') {
+    env.CIVIL_API_URL = "https://civil-service-pr-${civilServicePr}.preview.platform.hmcts.net"
+    echo "OCCC-842: CIVIL_API_URL=${env.CIVIL_API_URL}"
+  }
 }

@@ -220,14 +220,26 @@ class CMCApiFallbackTest {
 
     @Test
     void testCreateSdtClaim() {
-        when(mockClaimRequestService.claimRequest(IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest))
+        when(mockClaimRequestService.claimRequest(AUTHORIZATION,
+                                                  SERVICE_AUTHORISATION,
+                                                  IDAM_ID_HEADER,
+                                                  SDT_REQUEST_ID,
+                                                  mockClaimRequest))
             .thenReturn(mockClaimResponse);
 
-        ClaimResponse claimResponse = cmcApiFallback.createSDTClaim(IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest);
+        ClaimResponse claimResponse = cmcApiFallback.createSDTClaim(AUTHORIZATION,
+                                                                    SERVICE_AUTHORISATION,
+                                                                    IDAM_ID_HEADER,
+                                                                    SDT_REQUEST_ID,
+                                                                    mockClaimRequest);
 
         assertNotNull(claimResponse, "ClaimResponse should not be null");
         assertSame(mockClaimResponse, claimResponse, "Unexpected ClaimResponse returned");
 
-        verify(mockClaimRequestService).claimRequest(IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest);
+        verify(mockClaimRequestService).claimRequest(AUTHORIZATION,
+                                                     SERVICE_AUTHORISATION,
+                                                     IDAM_ID_HEADER,
+                                                     SDT_REQUEST_ID,
+                                                     mockClaimRequest);
     }
 }
