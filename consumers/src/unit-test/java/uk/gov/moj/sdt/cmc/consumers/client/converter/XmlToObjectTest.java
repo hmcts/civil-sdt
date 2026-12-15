@@ -15,6 +15,7 @@ import uk.gov.moj.sdt.cmc.consumers.request.ClaimStatusUpdateRequest;
 import uk.gov.moj.sdt.cmc.consumers.request.JudgementWarrantRequest;
 import uk.gov.moj.sdt.cmc.consumers.request.UpdateType;
 import uk.gov.moj.sdt.cmc.consumers.request.WarrantRequest;
+import uk.gov.moj.sdt.cmc.consumers.request.claim.ClaimRequest;
 import uk.gov.moj.sdt.cmc.consumers.request.judgement.JudgementRequest;
 import uk.gov.moj.sdt.cmc.consumers.request.judgement.JudgmentType;
 import uk.gov.moj.sdt.cmc.consumers.response.judgement.JudgementResponse;
@@ -237,5 +238,48 @@ class XmlToObjectTest extends BaseXmlTest {
         assertNotNull(jsonString);
         String expectedValue = readFile(EXPECTED_JUDGEMENT_WARRANT_REQUEST);
         assertEquals(expectedValue, jsonString);
+    }
+
+    @Test
+    void shouldConvertClaimRequestBooleansFromZeroOne() throws IOException {
+        String xmlContent = """
+            <mcolClaim>
+              <claimantReference>REF-001</claimantReference>
+              <defendant1>
+                <name>Defendant One</name>
+                <address>
+                  <line1>1 Test Street</line1>
+                  <line2>Test Town</line2>
+                  <postcode>TW13 4DA</postcode>
+                </address>
+              </defendant1>
+              <sendParticularsSeparately>0</sendParticularsSeparately>
+              <reserveRightToClaimInterest>1</reserveRightToClaimInterest>
+              <claimAmount>10000</claimAmount>
+              <particulars>Goods not paid for</particulars>
+              <sotSignature>
+                <flag>true</flag>
+                <name>Issuer</name>
+              </sotSignature>
+            </mcolClaim>
+            """;
+        ClaimRequest request = xmlToObject.convertXmlToObject(xmlContent, ClaimRequest.class);
+        assertFalse(request.getSendParticularsSeparately());
+        assertTrue(request.getReserveRightToClaimInterest());
+    }
+
+    @Test
+    void shouldConvertClaimRequestBooleansFromTrueFalse() throws IOException {
+        String xmlContent = """
+            <mcolClaim>
+              <sendParticularsSeparately>false</sendParticularsSeparately>
+              <reserveRightToClaimInterest>true</reserveRightToClaimInterest>
+              <claimAmount>10000</claimAmount>
+              <particulars>Goods not paid for</particulars>
+            </mcolClaim>
+            """;
+        ClaimRequest request = xmlToObject.convertXmlToObject(xmlContent, ClaimRequest.class);
+        assertFalse(request.getSendParticularsSeparately());
+        assertTrue(request.getReserveRightToClaimInterest());
     }
 }
