@@ -102,6 +102,7 @@ public class CMCApiFallback implements CMCApi {
                                         String idamId,
                                         String sdtRequestId,
                                         ClaimRequest claimRequest) {
+        // Invoked only via CMCApiFallbackFactory after a Feign failure — returns an empty mock claim.
         return this.claimRequestService.claimRequest(authorization,
                                                      serviceAuthorization,
                                                      idamId,

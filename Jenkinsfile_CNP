@@ -19,7 +19,8 @@ withPipeline(type, product, component) {
   nonServiceApp()
 
   before('akschartsinstall') {
-    env.CIVIL_API_URL = "https://civil-service-pr-${civilServicePr}.preview.platform.hmcts.net"
+    // In-cluster service URL: pod→ingress HTTPS often fails and Feign silently falls back to mock.
+    env.CIVIL_API_URL = "http://civil-service-pr-${civilServicePr}-java"
     echo "OCCC-842: CIVIL_API_URL=${env.CIVIL_API_URL}"
   }
 }
