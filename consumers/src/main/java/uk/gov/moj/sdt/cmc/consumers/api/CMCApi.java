@@ -24,7 +24,7 @@ import static com.google.common.net.HttpHeaders.AUTHORIZATION;
 
 
 @FeignClient(name = "civil-api",
-    url = "${civil.api.url}",
+    url = "${civil.api.url:http://localhost:5000}",
     configuration = CMCConfig.class)
 public interface CMCApi {
 
