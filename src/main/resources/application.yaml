@@ -83,8 +83,10 @@ sdt:
     cron: ${REQUEUE_SCHEDULE_CRON:0 */20 * * * ?}
     minimumAge: ${MINIMUM_AGE:15}
 feign:
+  # No spring-cloud-starter-circuitbreaker-resilience4j on the classpath; leaving this
+  # enabled prevents a real CMCApi Feign client from being used (mock fallback only).
   circuitbreaker:
-    enabled: true
+    enabled: false
   client:
     config:
       default:
