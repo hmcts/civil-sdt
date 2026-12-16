@@ -20,6 +20,7 @@
       CVE-2026-50633 - This CVE is fixed in version 3.6.12 of Apache CXF. Confirmed at:- https://cxf.apache.org/security-advisories.html
       CVE-2026-50634 - This CVE is fixed in version 3.6.12 of Apache CXF. Confirmed at:- https://cxf.apache.org/security-advisories.html
       CVE-2026-50645 - This CVE is fixed in version 3.6.12 of Apache CXF. Confirmed at:- https://cxf.apache.org/security-advisories.html
+      CVE-2026-109461 - This CVE affects MSAL for Node.js (@azure/msal-node), while civil-sdt contains the separate Java library com.microsoft.azure:msal4j.
     </notes>
     <cve>CVE-2022-1471</cve>
     <cve>CVE-2023-35116</cve>
@@ -37,6 +38,7 @@
     <cve>CVE-2026-50633</cve>
     <cve>CVE-2026-50634</cve>
     <cve>CVE-2026-50645</cve>
+    <cve>CVE-2026-109461</cve>
   </suppress>
   <!--End of false positives section -->
 
