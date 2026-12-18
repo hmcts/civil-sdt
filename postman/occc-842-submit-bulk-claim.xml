@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OCCC-842 G1 create claim, for POST to civil-sdt /producers/service/sdtapi.
+  Headers: Content-Type: application/soap+xml; charset=utf-8
+           customerIdamId: 12341531   (any non-empty value; civil-service resolves the caseworker from the SDT system user)
+  customerReference and requestId must be unique per submission. Change both before each send.
+  particulars: each element max 45 characters.
+-->
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"
+               xmlns:bul="http://ws.sdt.moj.gov.uk/2013/sdt/BulkRequestSchema"
+               xmlns:cla="http://ws.sdt.moj.gov.uk/2013/mcol/ClaimSchema"
+               xmlns:bas="http://ws.sdt.moj.gov.uk/2013/sdt/BaseSchema"
+               xmlns:jud="http://ws.sdt.moj.gov.uk/2013/mcol/JudgmentSchema"
+               xmlns:cla1="http://ws.sdt.moj.gov.uk/2013/mcol/ClaimStatusUpdateSchema"
+               xmlns:war="http://ws.sdt.moj.gov.uk/2013/mcol/WarrantSchema">
+  <soap:Header/>
+  <soap:Body>
+    <bul:bulkRequest>
+      <bul:header>
+        <bul:sdtCustomerId>12341531</bul:sdtCustomerId>
+        <bul:targetApplicationId>MCOL</bul:targetApplicationId>
+        <bul:requestCount>1</bul:requestCount>
+        <bul:customerReference>OCCC842-PREVIEW-003</bul:customerReference>
+      </bul:header>
+      <bul:requests>
+        <bul:request requestId="OCCC842-PREVIEW-REQ-003" requestType="mcolClaim">
+          <bul:mcolClaim>
+            <cla:claimantReference>OCCC842-CLAIMANT-REF</cla:claimantReference>
+            <cla:claimant>
+              <cla:name>Bulk Claim Company Ltd</cla:name>
+              <cla:address>
+                <cla:line1>100 High Street</cla:line1>
+                <cla:line2>Floor 2</cla:line2>
+                <cla:line3>Reading</cla:line3>
+                <cla:postcode>RG4 7AA</cla:postcode>
+              </cla:address>
+            </cla:claimant>
+            <cla:defendant1>
+              <cla:name>Sir John Doe</cla:name>
+              <cla:address>
+                <bas:line1>Oak Tree Cottage</bas:line1>
+                <bas:line2>Antrim Lane</bas:line2>
+                <bas:line3>Feltham</bas:line3>
+                <bas:postcode>TW13 4DA</bas:postcode>
+              </cla:address>
+            </cla:defendant1>
+            <cla:sendParticularsSeparately>false</cla:sendParticularsSeparately>
+            <cla:reserveRightToClaimInterest>false</cla:reserveRightToClaimInterest>
+            <cla:claimAmount>87989</cla:claimAmount>
+            <cla:solicitorCost>5000</cla:solicitorCost>
+            <cla:particulars>Goods supplied and not paid for</cla:particulars>
+            <cla:sotSignature>
+              <bas:flag>true</bas:flag>
+              <bas:name>Jane Bulk Issuer</bas:name>
+            </cla:sotSignature>
+          </bul:mcolClaim>
+        </bul:request>
+      </bul:requests>
+    </bul:bulkRequest>
+  </soap:Body>
+</soap:Envelope>
