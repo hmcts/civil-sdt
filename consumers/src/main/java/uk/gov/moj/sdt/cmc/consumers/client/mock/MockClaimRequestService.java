@@ -9,7 +9,9 @@ import uk.gov.moj.sdt.cmc.consumers.response.ClaimResponse;
 public class MockClaimRequestService implements IClaimRequestService {
 
     @Override
-    public ClaimResponse claimRequest(String idamId,
+    public ClaimResponse claimRequest(String authorization,
+                                      String serviceAuthorization,
+                                      String idamId,
                                       String sdtRequestRef,
                                       ClaimRequest claimRequest) {
         return new ClaimResponse();

@@ -30,14 +30,19 @@ class ClaimRequestServiceTest extends CMCConsumersClientTestBase {
 
     @Test
     void testClaimRequest() {
-        when(mockCmcApi.createSDTClaim(IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest)).thenReturn(mockClaimResponse);
+        when(mockCmcApi.createSDTClaim(AUTHORIZATION, SERVICE_AUTHORISATION, IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest))
+            .thenReturn(mockClaimResponse);
 
-        ClaimResponse claimResponse = claimRequestService.claimRequest(IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest);
+        ClaimResponse claimResponse = claimRequestService.claimRequest(AUTHORIZATION,
+                                                                       SERVICE_AUTHORISATION,
+                                                                       IDAM_ID_HEADER,
+                                                                       SDT_REQUEST_ID,
+                                                                       mockClaimRequest);
 
         assertNotNull(claimResponse, "ClaimResponse should not be null");
         assertSame(mockClaimResponse, claimResponse, "Unexpected ClaimResponse object returned");
 
-        verify(mockCmcApi).createSDTClaim(IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest);
+        verify(mockCmcApi).createSDTClaim(AUTHORIZATION, SERVICE_AUTHORISATION, IDAM_ID_HEADER, SDT_REQUEST_ID, mockClaimRequest);
     }
 
 }

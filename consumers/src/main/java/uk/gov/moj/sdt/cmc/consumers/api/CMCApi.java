@@ -24,9 +24,8 @@ import static com.google.common.net.HttpHeaders.AUTHORIZATION;
 
 
 @FeignClient(name = "civil-api",
-    url = "${civil.api.url}",
-    configuration = CMCConfig.class,
-    fallback = CMCApiFallback.class)
+    url = "${civil.api.url:http://localhost:5000}",
+    configuration = CMCConfig.class)
 public interface CMCApi {
 
     String IDAM_ID_HEADER = "IDAMID";
@@ -81,9 +80,11 @@ public interface CMCApi {
                                                      @RequestHeader(SDT_REQUEST_ID) String sdtRequestId,
                                                      @RequestBody JudgementWarrantRequest judgmentWarrantRequest);
 
-    @PostMapping("/createSDTClaim ")
+    @PostMapping("/createSDTClaim")
     ClaimResponse createSDTClaim(
-        @RequestHeader(IDAM_ID_HEADER)  String idamId,
+        @RequestHeader(AUTHORIZATION) String authorization,
+        @RequestHeader(SERVICE_AUTHORIZATION) String serviceAuthorization,
+        @RequestHeader(IDAM_ID_HEADER) String idamId,
         @RequestHeader(SDT_REQUEST_ID) String sdtRequestId,
         @RequestBody ClaimRequest claimRequest
     );

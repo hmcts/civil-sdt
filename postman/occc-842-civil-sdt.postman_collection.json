@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "OCCC-842 civil-sdt G1 create claim",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://civil-sdt-pr-971.preview.platform.hmcts.net"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Submit bulk claim (mcolClaim)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/soap+xml; charset=utf-8"
+          },
+          {
+            "key": "customerIdamId",
+            "value": "12341531"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!--\n  OCCC-842 G1 create claim, for POST to civil-sdt /producers/service/sdtapi.\n  Headers: Content-Type: application/soap+xml; charset=utf-8\n           customerIdamId: 12341531   (any non-empty value; civil-service resolves the caseworker from the SDT system user)\n  customerReference and requestId must be unique per submission. Change both before each send.\n  particulars: each element max 45 characters.\n-->\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:bul=\"http://ws.sdt.moj.gov.uk/2013/sdt/BulkRequestSchema\"\n               xmlns:cla=\"http://ws.sdt.moj.gov.uk/2013/mcol/ClaimSchema\"\n               xmlns:bas=\"http://ws.sdt.moj.gov.uk/2013/sdt/BaseSchema\"\n               xmlns:jud=\"http://ws.sdt.moj.gov.uk/2013/mcol/JudgmentSchema\"\n               xmlns:cla1=\"http://ws.sdt.moj.gov.uk/2013/mcol/ClaimStatusUpdateSchema\"\n               xmlns:war=\"http://ws.sdt.moj.gov.uk/2013/mcol/WarrantSchema\">\n  <soap:Header/>\n  <soap:Body>\n    <bul:bulkRequest>\n      <bul:header>\n        <bul:sdtCustomerId>12341531</bul:sdtCustomerId>\n        <bul:targetApplicationId>MCOL</bul:targetApplicationId>\n        <bul:requestCount>1</bul:requestCount>\n        <bul:customerReference>OCCC842-PREVIEW-003</bul:customerReference>\n      </bul:header>\n      <bul:requests>\n        <bul:request requestId=\"OCCC842-PREVIEW-REQ-003\" requestType=\"mcolClaim\">\n          <bul:mcolClaim>\n            <cla:claimantReference>OCCC842-CLAIMANT-REF</cla:claimantReference>\n            <cla:claimant>\n              <cla:name>Bulk Claim Company Ltd</cla:name>\n              <cla:address>\n                <cla:line1>100 High Street</cla:line1>\n                <cla:line2>Floor 2</cla:line2>\n                <cla:line3>Reading</cla:line3>\n                <cla:postcode>RG4 7AA</cla:postcode>\n              </cla:address>\n            </cla:claimant>\n            <cla:defendant1>\n              <cla:name>Sir John Doe</cla:name>\n              <cla:address>\n                <bas:line1>Oak Tree Cottage</bas:line1>\n                <bas:line2>Antrim Lane</bas:line2>\n                <bas:line3>Feltham</bas:line3>\n                <bas:postcode>TW13 4DA</bas:postcode>\n              </cla:address>\n            </cla:defendant1>\n            <cla:sendParticularsSeparately>false</cla:sendParticularsSeparately>\n            <cla:reserveRightToClaimInterest>false</cla:reserveRightToClaimInterest>\n            <cla:claimAmount>87989</cla:claimAmount>\n            <cla:solicitorCost>5000</cla:solicitorCost>\n            <cla:particulars>Goods supplied and not paid for</cla:particulars>\n            <cla:sotSignature>\n              <bas:flag>true</bas:flag>\n              <bas:name>Jane Bulk Issuer</bas:name>\n            </cla:sotSignature>\n          </bul:mcolClaim>\n        </bul:request>\n      </bul:requests>\n    </bul:bulkRequest>\n  </soap:Body>\n</soap:Envelope>\n",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/producers/service/sdtapi",
+        "description": "Change customerReference and requestId before each send. Response returns sdtBulkReference."
+      }
+    },
+    {
+      "name": "Request bulk feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/soap+xml; charset=utf-8"
+          },
+          {
+            "key": "customerIdamId",
+            "value": "12341531"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!--\n  Poll the result of a submission. Set sdtBulkReference to the value returned by submitBulk.\n-->\n<soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\"\n               xmlns:bfreq=\"http://ws.sdt.moj.gov.uk/2013/sdt/BulkFeedbackRequestSchema\">\n  <soap:Header/>\n  <soap:Body>\n    <bfreq:bulkFeedbackRequest>\n      <bfreq:header>\n        <bfreq:sdtCustomerId>12341531</bfreq:sdtCustomerId>\n        <!-- Exactly 29 characters, as returned in the submit response -->\n        <bfreq:sdtBulkReference>MCOL-20261211170153-000000001</bfreq:sdtBulkReference>\n      </bfreq:header>\n    </bfreq:bulkFeedbackRequest>\n  </soap:Body>\n</soap:Envelope>\n",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/producers/service/sdtapi",
+        "description": "Set sdtBulkReference to the 29-character value from the submit response."
+      }
+    }
+  ]
+}

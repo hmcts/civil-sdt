@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Poll the result of a submission. Set sdtBulkReference to the value returned by submitBulk.
+-->
+<soap:Envelope xmlns:soap="http://www.w3.org/2003/05/soap-envelope"
+               xmlns:bfreq="http://ws.sdt.moj.gov.uk/2013/sdt/BulkFeedbackRequestSchema">
+  <soap:Header/>
+  <soap:Body>
+    <bfreq:bulkFeedbackRequest>
+      <bfreq:header>
+        <bfreq:sdtCustomerId>12341531</bfreq:sdtCustomerId>
+        <!-- Exactly 29 characters, as returned in the submit response -->
+        <bfreq:sdtBulkReference>MCOL-20261211170153-000000001</bfreq:sdtBulkReference>
+      </bfreq:header>
+    </bfreq:bulkFeedbackRequest>
+  </soap:Body>
+</soap:Envelope>

@@ -97,9 +97,16 @@ public class CMCApiFallback implements CMCApi {
     }
 
     @Override
-    public ClaimResponse createSDTClaim(String idamId,
+    public ClaimResponse createSDTClaim(String authorization,
+                                        String serviceAuthorization,
+                                        String idamId,
                                         String sdtRequestId,
                                         ClaimRequest claimRequest) {
-        return this.claimRequestService.claimRequest(idamId, sdtRequestId, claimRequest);
+        // Invoked only via CMCApiFallbackFactory after a Feign failure — returns an empty mock claim.
+        return this.claimRequestService.claimRequest(authorization,
+                                                     serviceAuthorization,
+                                                     idamId,
+                                                     sdtRequestId,
+                                                     claimRequest);
     }
 }
